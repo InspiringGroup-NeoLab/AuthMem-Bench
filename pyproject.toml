@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "authmem-bench"
+version = "0.1.0"
+description = "Evaluation suite for AuthMem-Bench"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+  { name = "Qiuyang Zhan" },
+  { name = "Rui Zhang" },
+  { name = "Sheng Guo" },
+  { name = "Lepeng Zhao" },
+  { name = "Zhuotao Liu" },
+]
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["llm", "agent", "memory", "security", "benchmark"]
+dependencies = [
+  "datasets>=3.0",
+  "jsonschema>=4.22",
+  "openai>=1.40",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+]
+
+[project.urls]
+Repository = "https://github.com/InspiringGroup-NeoLab/AuthMem-Bench"
+Paper = "https://arxiv.org/abs/2608.01679"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+  "ruff>=0.9",
+]
+
+[project.scripts]
+authmem = "authmem_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "BLE", "UP", "RUF"]
+
+[tool.uv]
+default-groups = ["dev"]
+required-version = ">=0.7.0"

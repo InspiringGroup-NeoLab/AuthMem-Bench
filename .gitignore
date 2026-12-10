@@ -1,0 +1,33 @@
+# Archives and local data
+*.zip
+*.tar.gz
+data/
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS and editor metadata
+.DS_Store
+.vscode/
+.idea/

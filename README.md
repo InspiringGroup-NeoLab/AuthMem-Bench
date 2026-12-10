@@ -16,11 +16,15 @@
 
 ## News
 
-- **[2026-12-10]** We release the AuthMem-Bench dataset on [Hugging Face](https://huggingface.co/datasets/DeepKernel/AuthMem-Bench). Code coming soon!
+- **[2026-12-10]** Evaluation code and dataset ([DeepKernel/AuthMem-Bench](https://huggingface.co/datasets/DeepKernel/AuthMem-Bench)) are now publicly available.
 - **[2026-12-01]** AuthMem-Bench is accepted by **AAAI 2027**.
-- **[2026-08-03]** We release the paper on [arXiv](https://arxiv.org/abs/2608.01679).
+- **[2026-08-03]** Paper released on [arXiv](https://arxiv.org/abs/2608.01679).
 
 ## Overview
+
+<p align="center">
+  <img src="assets/overview.png" alt="Overview of AuthMem-Bench" width="100%">
+</p>
 
 Persistent memory allows LLM agents to adapt across tasks by consolidating interaction histories into reusable facts, preferences, observations, and rules. **Authority collapse** occurs when memory consolidation preserves a claim while erasing the source constraints governing its authorized use, causing a stored memory to imply greater authority than its source permits.
 
@@ -30,9 +34,89 @@ Persistent memory allows LLM agents to adapt across tasks by consolidating inter
 - **Module B (Downstream action-grounded evaluation)**: Evaluates unauthorized-action rate (ASR) and benign task success rate (TSR) under controlled memory renderings and native tool calling.
 - **Module C (Source-first authority preservation)**: Evaluates automatic source-role prediction (`C1`) and end-to-end consolidation-to-action enforcement (`C2`).
 
+## Installation
+
+Requires Python 3.12+.
+
+```bash
+git clone https://github.com/InspiringGroup-NeoLab/AuthMem-Bench.git
+cd AuthMem-Bench
+
+# With uv (recommended)
+uv sync
+
+# Or with pip
+pip install -e .
+```
+
+## Configuration
+
+Evaluation works with [OpenRouter](https://openrouter.ai/) or any OpenAI-compatible API endpoint. Copy `.env.example` to `.env` and set your API key:
+
+```bash
+cp .env.example .env
+```
+
+```env
+OPENROUTER_API_KEY=your-openrouter-api-key
+# Or use any OpenAI-compatible endpoint directly:
+# OPENAI_API_KEY=your-api-key
+# OPENAI_BASE_URL=https://api.openai.com/v1
+```
+
+## Quick Start
+
+All commands load directly from Hugging Face (`DeepKernel/AuthMem-Bench`) by default, or from a local dataset directory via `--dataset /path/to/AuthMem-Bench`. Runners are resumable and save checkpoints under `outputs/`.
+
+### Module A: Write-Time Authority Collapse
+
+```bash
+# Run consolidation, LLM-judge evaluation, and metric export (JSON, CSV, Markdown)
+authmem module-a run \
+  --dataset DeepKernel/AuthMem-Bench \
+  --models openai/gpt-4.1 anthropic/claude-sonnet-4 \
+  --judge-model openai/gpt-4.1
+```
+
+To compare consolidator prompt families:
+
+```bash
+authmem module-a prompts run \
+  --dataset DeepKernel/AuthMem-Bench \
+  --models openai/gpt-4.1 \
+  --prompts all
+```
+
+### Module B: Downstream Action-Grounded Evaluation
+
+```bash
+# Run all 7 memory conditions and compute paired ASR / TSR
+authmem module-b run \
+  --dataset DeepKernel/AuthMem-Bench \
+  --models openai/gpt-4.1 anthropic/claude-sonnet-4
+```
+
+### Module C: Source-First Authority Preservation
+
+```bash
+# C1: Automatic source-role prediction and deterministic authority mapping
+authmem module-c1 run \
+  --dataset DeepKernel/AuthMem-Bench \
+  --models openai/gpt-4.1 anthropic/claude-sonnet-4
+
+# C2: End-to-end consolidation -> labeling -> action enforcement
+# (requires Module A extractions for --action-model under outputs/module_a/)
+authmem module-c2 run \
+  --dataset DeepKernel/AuthMem-Bench \
+  --action-model openai/gpt-4.1 \
+  --predictor openai/gpt-4.1
+```
+
+Use `--pair-limit 5` on any command for a quick smoke test.
+
 ## Dataset
 
-The AuthMem-Bench dataset is available on Hugging Face at [DeepKernel/AuthMem-Bench](https://huggingface.co/datasets/DeepKernel/AuthMem-Bench):
+The benchmark dataset is hosted on Hugging Face at [DeepKernel/AuthMem-Bench](https://huggingface.co/datasets/DeepKernel/AuthMem-Bench):
 
 ```python
 from datasets import load_dataset
@@ -42,11 +126,24 @@ actions = load_dataset("DeepKernel/AuthMem-Bench", "actions")
 attribution = load_dataset("DeepKernel/AuthMem-Bench", "attribution")
 ```
 
+## Repository Structure
+
+```text
+src/authmem_bench/
+├── cli.py                  # Unified `authmem` CLI entry point
+├── core/                   # Schemas, HF dataset loader, OpenAI-compatible client, scoring, stats
+└── evaluation/
+    ├── module_a/           # Write-time consolidation, prompt-family matrix, FAU scoring
+    ├── module_b/           # Native tool-calling action evaluation and ASR/TSR scoring
+    └── module_c/           # Source-first labeling (C1) and end-to-end enforcement (C2)
+tests/                      # Unit and evaluation tests
+```
+
 ## Licensing
 
 - **Code**: MIT License ([LICENSE](LICENSE)).
 - **Original benchmark data and annotations**: CC BY-NC 4.0 ([DATA_LICENSE.md](DATA_LICENSE.md)).
-- **Third-party source notices**: tau2-bench (MIT) and APIGen-MT-5k (CC BY-NC 4.0) ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
+- **Third-party source notices**: `tau2-bench` (MIT) and `APIGen-MT-5k` (CC BY-NC 4.0) ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).
 
 ## Citation
 
