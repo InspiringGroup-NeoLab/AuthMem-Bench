@@ -5,6 +5,7 @@
 <p><em>When Memory Becomes Authority: Benchmarking Authority Collapse at the Memory Consolidation Boundary</em></p>
 
 <p>
+  <a href="https://inspiringgroup-neolab.github.io/AuthMem-Bench/"><img src="https://img.shields.io/badge/Project-Page-c64124" alt="Project Page"></a>
   <a href="https://arxiv.org/abs/2608.01679"><img src="https://img.shields.io/badge/arXiv-2608.01679-b31b1b?logo=arxiv&logoColor=white" alt="arXiv:2608.01679"></a>
   <a href="https://huggingface.co/datasets/DeepKernel/AuthMem-Bench"><img src="https://img.shields.io/badge/Dataset-AuthMem--Bench-FFD21E?logo=huggingface&logoColor=000" alt="Dataset: Hugging Face"></a>
   <a href="https://github.com/InspiringGroup-NeoLab/AuthMem-Bench"><img src="https://img.shields.io/badge/Code-GitHub-181717?logo=github&logoColor=white" alt="Code: GitHub"></a>
