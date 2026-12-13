@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 204" stroke="#272421" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="h" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M1 0V4" stroke-width=".9"/></pattern>
+<pattern id="d" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" stroke="none" fill="#272421"/></pattern>
+<g id="layer">
+<path fill="#fffdf6" d="M24 59L120 9 216 59V72L120 122 24 72Z"/>
+<path fill="#ffd3c3" d="M24 59L120 9 216 59 120 109Z"/>
+<path fill="url(#h)" d="M120 109L216 59V72L120 122Z"/>
+<path d="M37 71l10 5m5 2.5 4 2" stroke-width="3"/>
+</g>
+<g id="pin"><path fill="#fffdf6" d="M35 134v13l-10 5 5 3 11-6v-13Z"/></g>
+<g id="pins"><use href="#pin"/><use href="#pin" x="12" y="6.25"/><use href="#pin" x="24" y="12.5"/><use href="#pin" x="36" y="18.75"/><use href="#pin" x="48" y="25"/><use href="#pin" x="60" y="31.25"/><use href="#pin" x="72" y="37.5"/></g>
+</defs>
+<path d="M11 144L120 87 229 144 120 201Z" fill="url(#d)" stroke="none"/>
+<use href="#pins"/><use href="#pins" transform="translate(240) scale(-1 1)"/>
+<use href="#layer" y="69"/><use href="#layer" y="46"/><use href="#layer" y="23"/><use href="#layer"/>
+<path fill="#ff6946" d="M24 59L120 9 216 59 120 109Z"/>
+<path fill="none" stroke-width="1" d="M39 59L120 17 201 59 120 101Z"/>
+<g transform="matrix(1 .52 -1 .52 120 59)" fill="#fff9ed" stroke-width="2.4"><rect x="-25" y="-25" width="50" height="50" rx="6"/><path d="M-15 14v-28h8L0 0l7-14h8v28H7V0L0 12-7 0v14Z" fill="#272421"/><path d="M-15-25v-9m10 9v-9m10 9v-9m10 9v-9M-15 25v9m10-9v9m10-9v9m10-9v9M25-15h9m-9 10h9m-9 10h9m-9 10h9M-25-15h-9m9 10h-9m9 10h-9m9 10h-9"/></g></svg>

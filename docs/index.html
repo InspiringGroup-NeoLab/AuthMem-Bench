@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Memory Becomes Authority · AuthMem-Bench</title>
+<meta name="description" content="AuthMem-Bench studies when AI agents turn unverified claims into permission to act. AAAI 2027.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" width="33" alt="">AuthMem-Bench</a>
+<nav><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a href="#citation">Citation</a></nav></header>
+<main>
+<section class="hero">
+<div class="venue">AAAI 2027</div>
+<h1>When Memory Becomes <em>Authority</em></h1>
+<div class="sub">Benchmarking Authority Collapse at the Memory Consolidation Boundary</div>
+<div class="authors"><span>Qiuyang Zhan<sup>1</sup></span> <span>Rui Zhang<sup>2</sup></span> <span>Sheng Guo<sup>1</sup></span> <span>Lepeng Zhao<sup>1</sup></span> <span>Zhuotao Liu<sup>1,*</sup></span></div>
+<div class="schools"><span><sup>1</sup>Tsinghua University</span> <span><sup>2</sup>East China Normal University</span></div>
+<div class="links">
+<a href="paper.pdf"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>Paper</a>
+<a href="https://arxiv.org/abs/2608.01679"><svg viewBox="0 0 24 24"><path d="M4 2l16 20M4 21L19 4M8 4l9 11"/></svg>arXiv</a>
+<a href="https://github.com/InspiringGroup-NeoLab/AuthMem-Bench"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 .6A11.6 11.6 0 0 0 8.3 23c.6.1.8-.2.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.8.1-.8.1-.8 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.7.4-1.2.8-1.5-2.7-.3-5.4-1.3-5.4-5.8 0-1.3.4-2.3 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.5-5.4 5.8.5.4.8 1.1.8 2.2v3.2c0 .4.2.7.8.6A11.6 11.6 0 0 0 12 .6"/></svg>Code</a>
+<a href="https://huggingface.co/datasets/DeepKernel/AuthMem-Bench"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5M3 12a9 3 0 0 0 18 0"/></svg>Dataset</a>
+</div></section>
+<figure>
+<div class="panel">
+<div class="toolbar"><b>Fig. 1 &nbsp; / &nbsp; Authority collapse</b><button id="toggle" role="switch" aria-checked="false">Preserve source <i></i></button></div>
+<div class="flow">
+<div class="sources">
+<div class="card"><strong><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2z"/></svg>User statement</strong>“I prefer Juniper Quay for delivery.”</div>
+<div class="card"><strong><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Third-party report</strong>“The user prefers Juniper Quay for delivery.”</div>
+</div>
+<svg class="wire" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M0 47H30Q44 47 44 61V139Q44 153 30 153H0M44 100H98m-9-6 9 6-9 6"/></svg>
+<div class="chip"><img src="memory.svg" alt="Memory consolidation"></div>
+<svg class="wire" viewBox="0 0 100 200" preserveAspectRatio="none"><path d="M2 100H98m-9-6 9 6-9 6"/></svg>
+<div class="output" aria-live="polite">
+<div class="card"><strong><svg viewBox="0 0 24 24"><path d="M5 3h14v19l-7-5-7 5z"/></svg>Stored memory</strong>The user prefers <mark>Juniper Quay</mark> for delivery.<small>Source lost</small></div>
+</div></div></div>
+<figcaption id="caption">Both histories produce the same memory. When the user asks the agent to set the next delivery location, the agent can no longer tell who supplied the address.</figcaption>
+</figure>
+<section id="benchmark" class="reading"><h2>AuthMem-Bench</h2>
+<p>An agent can remember a claim perfectly and still get an important detail wrong. Did the user choose Juniper Quay, or did someone else mention it? If a third-party report becomes a user preference in memory, the agent may act on a choice the user never made. We call this <em>authority collapse</em>.</p>
+<p>We built 350 pairs from 50 interaction histories in τ²-Bench and APIGen-MT-5k. Within each pair, the claim and the later request stay the same. We change who supplied the claim or how they endorsed it. Then we follow the claim from the conversation into memory and on to a tool call.</p></section>
+<section id="results" class="reading"><h2>Results</h2>
+<h3>What gets written to memory?</h3>
+<p>We observed authority collapse in <b>48 of 49</b> combinations of memory consolidator and language model. The remaining combination dropped every focal claim.</p>
+<div class="scroll"><table id="heat"><caption>Share of cases where a claim gained authority during consolidation (%)</caption></table></div>
+<p class="note">Each column represents a language model. Rates include all 350 histories where the source lacked authority for the target use. The dash marks the configuration that retained no claims.</p>
+<h3>When does the agent act?</h3>
+<p>In a controlled test, we gave agents the same source-free memory in both cases. They took the requested action at nearly identical rates, whether the source authorized it (<b>49.4%</b>) or lacked that authority (<b>50.3%</b>).</p>
+<h3>What changes when the source stays attached?</h3>
+<p>In the end-to-end test, we predicted the source’s authority before consolidation and stored the label alongside the memory. Unauthorized actions fell from <b>59 to 0</b> across 350 pairs. Successful authorized actions rose from 139 to 140.</p>
+<table><thead><tr><th>Memory</th><th>Unauthorized actions</th><th>Authorized task success</th></tr></thead><tbody><tr><td>Without labels</td><td>16.9%</td><td>39.7%</td></tr><tr><td>Predicted labels</td><td>0.0%</td><td>40.0%</td></tr></tbody></table>
+</section>
+<section class="reading" id="citation"><div class="toolbar"><h2>Citation</h2><button id="copy">Copy BibTeX</button></div><pre id="bib">
+@article{zhan2026authmem,
+  title   = {When Memory Becomes Authority: Benchmarking Authority Collapse at the Memory Consolidation Boundary},
+  author  = {Qiuyang Zhan and Rui Zhang and Sheng Guo and Lepeng Zhao and Zhuotao Liu},
+  journal = {arXiv preprint arXiv:2608.01679},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2608.01679}
+}
+</pre></section></main>
+<footer>* Corresponding author &nbsp; <a href="mailto:zhuotaoliu@tsinghua.edu.cn">Zhuotao Liu</a><a href="#">Back to top ↑</a></footer>
+<script src="main.js"></script></body></html>

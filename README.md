@@ -17,7 +17,7 @@
 ## News
 
 - **[2026-12-10]** Evaluation code and dataset ([DeepKernel/AuthMem-Bench](https://huggingface.co/datasets/DeepKernel/AuthMem-Bench)) are now publicly available.
-- **[2026-12-01]** AuthMem-Bench is accepted by **AAAI 2027**.
+- **[2026-12-01]** Our paper was accepted to **AAAI 2027**.
 - **[2026-08-03]** Paper released on [arXiv](https://arxiv.org/abs/2608.01679).
 
 ## Overview
